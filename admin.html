@@ -220,12 +220,13 @@ const PLANT=[
  ['Mensaje libre','Hola {nombre}, ']
 ];
 const IND=[
- ['Confirmar pedido','¡Hola {nombre}! Recibimos tu pedido {nro}. Te escribimos para coordinar el envío y el pago.'],
- ['Avisar despacho','¡Hola {nombre}! Tu pedido {nro} ya salió. Cualquier cosa nos avisás.'],
- ['Pedir confirmación de recepción','¡Hola {nombre}! ¿Te llegó bien el pedido {nro}? Gracias por elegirnos.']
+ ['Confirmar pedido','¡Hola {nombre}! Recibimos tu pedido {nro}:\n\n{detalle}\n\nEnvío a: {destino}\n\n¿Está todo bien? Si nos confirmás, coordinamos el envío y el pago.'],
+ ['Avisar despacho','¡Hola {nombre}! Tu pedido {nro} ya salió hacia {destino}:\n\n{detalle}\n\nCualquier cosa nos avisás.'],
+ ['Pedir confirmación de recepción','¡Hola {nombre}! ¿Te llegó bien el pedido {nro}?\n\n{detalle}\n\nGracias por elegirnos.']
 ];
+const detalle=o=>o?(o.items||[]).map(i=>`• ${i.cantidad} × ${i.opcion} – ${i.producto} (${i.unidades} u.)${i.subtotal!=null?' – '+money(i.subtotal):''}`).join('\n')+`\nTotal: ${o.cajas} caja${o.cajas===1?'':'s'} – ${o.unidades} unidades${o.total!=null?' – '+money(o.total):''}`:'';
 const waNum=t=>{let d=String(t||'').replace(/\D/g,'');if(d.startsWith('549'))return d;if(d.startsWith('54'))return '549'+d.slice(2);d=d.replace(/^0/,'');return '549'+d};
-const fill=(t,c,o)=>t.replace(/\{nombre\}/g,(c.nombre||'').split(' ')[0]).replace(/\{comercio\}/g,c.comercio||c.nombre||'').replace(/\{link\}/g,TIENDA).replace(/\{nro\}/g,o?nro(o.id):'');
+const fill=(t,c,o)=>t.replace(/\{nombre\}/g,(c.nombre||'').split(' ')[0]).replace(/\{comercio\}/g,c.comercio||c.nombre||'').replace(/\{link\}/g,TIENDA).replace(/\{nro\}/g,o?nro(o.id):'').replace(/\{detalle\}/g,detalle(o)).replace(/\{destino\}/g,[c.localidad,c.provincia].filter(Boolean).join(', '));
 const waUrl=(c,txt)=>`https://wa.me/${waNum(c.telefono)}?text=${encodeURIComponent(txt)}`;
 const toast=m=>{const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2000)};
 
