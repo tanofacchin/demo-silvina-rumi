@@ -7,6 +7,7 @@
 | `index.html` | La página de inicio: productos, cómo pedir, mayoristas, nosotros, preguntas y contacto |
 | `pedidos.html` | La tienda donde piden los clientes |
 | `admin.html` | El panel del dueño: pedidos, clientes y mensajes |
+| `redes.html` y `redes/` | El material para Instagram (flyers con sus textos), con acceso desde el panel |
 | `config.js` | La configuración: WhatsApp y datos de Supabase |
 | `datos.js` | Guarda y lee los pedidos. No hace falta tocarlo |
 | `schema.sql` | Crea la base de datos en Supabase. Se corre una sola vez |
@@ -26,7 +27,7 @@ En el panel, el botón **"Cargar datos de ejemplo"** llena la base con clientes 
 4. En **Authentication > Users > Add user**, creá ese mismo email con una contraseña.
 5. En **Authentication > Sign In / Providers**, desactivá "Allow new users to sign up".
 6. En **Project Settings > API**, copiá la *Project URL* y la *anon public key* en `config.js`.
-7. Subí `index.html`, `pedidos.html`, `admin.html`, `config.js` y `datos.js` a la carpeta principal del hosting (reemplazando WordPress) o a una carpeta de prueba como `/nueva/`.
+7. Subí `index.html`, `pedidos.html`, `admin.html`, `redes.html`, la carpeta `redes/`, `config.js` y `datos.js` a la carpeta principal del hosting (reemplazando WordPress) o a una carpeta de prueba como `/nueva/`.
 8. Probalo: hacé un pedido en `pedidos.html`, entrá a `admin.html` con el email y la contraseña, y fijate que aparezca.
 
 ## Seguridad
